@@ -21,6 +21,10 @@ public class Cassa {
                                .filter(item -> item.equals("pineapple"))
                                .count();
 
+        long arance = items.stream()
+                           .filter(item -> item.equals("arancia"))
+                           .count();
+
         Long totMele = Long.valueOf(mele / 3)
                            .intValue() * 130 + mele % 3 * 50;
 
@@ -31,6 +35,9 @@ public class Cassa {
 
         Long totPineapples = pineapples * 220;
 
-        return totMele.intValue() + totBanane.intValue() + totPere.intValue() + totPineapples.intValue();
+        Long totArance = Long.valueOf(arance / 3)
+                             .intValue() * 90L + arance % 3 * 45;
+
+        return totMele.intValue() + totBanane.intValue() + totPere.intValue() + totPineapples.intValue() + totArance.intValue();
     }
 }

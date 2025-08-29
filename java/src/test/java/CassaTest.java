@@ -48,6 +48,52 @@ public class CassaTest {
         assertEquals(440, result);
     }
 
+    @Test
+    public void unaAranciaCosta45() {
+        Cassa cassa = new Cassa();
+        cassa.scan("arancia");
+        int result = cassa.checkOut();
+
+        assertEquals(45, result);
+    }
+
+    @Test
+    public void treAranceCostano90() {
+        Cassa cassa = new Cassa();
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        int result = cassa.checkOut();
+
+        assertEquals(90, result);
+    }
+
+    @Test
+    public void quattroAranceCostano135() {
+        Cassa cassa = new Cassa();
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        int result = cassa.checkOut();
+
+        assertEquals(135, result);
+    }
+
+    @Test
+    public void seiAranceCostano180() {
+        Cassa cassa = new Cassa();
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        cassa.scan("arancia");
+        int result = cassa.checkOut();
+
+        assertEquals(180, result);
+    }
+
 
     @Test
     public void treMeleCostano130() {
