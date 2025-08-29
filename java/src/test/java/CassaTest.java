@@ -16,4 +16,16 @@ public class CassaTest {
 
         assertEquals(50, result);
     }
+
+
+    @Test
+    public void treMeleCostano150() {
+        Cassa cassa = new Cassa();
+        cassa.scan("mela");
+        cassa.scan("pera");
+        cassa.scan("ciabatta");
+        int result = cassa.checkOut();
+
+        assertEquals(150, result);
+    }
 }
