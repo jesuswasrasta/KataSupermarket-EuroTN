@@ -8,15 +8,29 @@ public class Cassa {
     }
 
     public int checkOut() {
-        return items.stream()
-                    .map(item ->
-                            switch (item) {
-                                case "mela" -> 50;
-                                case "pera" -> 30;
-                                case "pineapple" -> 220;
-                                case "banana" -> 60;
-                                default -> 0;
-                            })
-                    .reduce(0, Integer::sum);
+        long mele = items.stream()
+                         .filter(item -> item.equals("mela"))
+                         .count();
+        long pere = items.stream()
+                         .filter(item -> item.equals("pera"))
+                         .count();
+        long banane = items.stream()
+                           .filter(item -> item.equals("banana"))
+                           .count();
+        long pineapples = items.stream()
+                               .filter(item -> item.equals("pineapple"))
+                               .count();
+
+        Long totMele = Long.valueOf(mele / 3)
+                           .intValue() * 130 + mele % 3 * 50;
+
+        Long totPere = Long.valueOf(pere / 2)
+                           .intValue() * 45L + pere % 2 * 30;
+
+        Long totBanane = banane * 60;
+
+        Long totPineapples = pineapples * 220;
+
+        return totMele.intValue() + totBanane.intValue() + totPere.intValue() + totPineapples.intValue();
     }
 }

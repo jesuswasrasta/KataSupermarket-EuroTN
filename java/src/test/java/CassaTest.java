@@ -19,14 +19,45 @@ public class CassaTest {
 
 
     @Test
-    public void treMeleCostano150() {
+    public void dueMeleCostano100() {
+        Cassa cassa = new Cassa();
+        cassa.scan("mela");
+        cassa.scan("mela");
+        int result = cassa.checkOut();
+
+        assertEquals(100, result);
+    }
+
+    @Test
+    public void duePereCostano45() {
+        Cassa cassa = new Cassa();
+        cassa.scan("pera");
+        cassa.scan("pera");
+        int result = cassa.checkOut();
+
+        assertEquals(45, result);
+    }
+
+    @Test
+    public void dueAnanasCostano440() {
+        Cassa cassa = new Cassa();
+        cassa.scan("pineapple");
+        cassa.scan("pineapple");
+        int result = cassa.checkOut();
+
+        assertEquals(440, result);
+    }
+
+
+    @Test
+    public void treMeleCostano130() {
         Cassa cassa = new Cassa();
         cassa.scan("mela");
         cassa.scan("mela");
         cassa.scan("mela");
         int result = cassa.checkOut();
 
-        assertEquals(150, result);
+        assertEquals(130, result);
     }
 
     @Test
