@@ -8,6 +8,15 @@ public class Cassa {
     }
 
     public int checkOut() {
-        return 50 * items.size();
+        return items.stream()
+                    .map(item ->
+                            switch (item) {
+                                case "mela" -> 50;
+                                case "pera" -> 30;
+                                case "pineapple" -> 220;
+                                case "banana" -> 60;
+                                default -> 0;
+                            })
+                    .reduce(0, Integer::sum);
     }
 }

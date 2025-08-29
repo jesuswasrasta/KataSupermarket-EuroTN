@@ -22,10 +22,40 @@ public class CassaTest {
     public void treMeleCostano150() {
         Cassa cassa = new Cassa();
         cassa.scan("mela");
-        cassa.scan("pera");
-        cassa.scan("ciabatta");
+        cassa.scan("mela");
+        cassa.scan("mela");
         int result = cassa.checkOut();
 
         assertEquals(150, result);
     }
+
+    @Test
+    public void unaPeraCosta30() {
+        Cassa cassa = new Cassa();
+        cassa.scan("pera");
+        int result = cassa.checkOut();
+
+        assertEquals(30, result);
+    }
+
+
+    @Test
+    public void unAnanasCosta220() {
+        Cassa cassa = new Cassa();
+        cassa.scan("pineapple");
+        int result = cassa.checkOut();
+
+        assertEquals(220, result);
+    }
+
+
+    @Test
+    public void unBananaCosta60() {
+        Cassa cassa = new Cassa();
+        cassa.scan("banana");
+        int result = cassa.checkOut();
+
+        assertEquals(60, result);
+    }
 }
+
