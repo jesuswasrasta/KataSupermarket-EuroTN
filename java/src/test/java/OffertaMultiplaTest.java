@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -8,13 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class OffertaMultiplaTest {
 
-    @Test
-    public void test() {
-
-        //* When I check out EXACTLY 4 apples, 2 pears, 2 bananas and 1 pineapple, the system charges 500
-//        offerte.add(new OffertaMultipla([4L, Mela.class], [2L, Pera.class], [2L, Banana.class], [1L, Ananas.class], 500L);
-
-
+    @Test()
+    @DisplayName( "Una offerta multipla si applica se la quantità di oggetti in cassa è maggiore o uguale alla quantità indicata nell'offerta")
+    public void UnaOffertaMultiplaSiApplicaSeNumeroArticoliInCassaMaggioreOUgualeArticoliInOfferta() {
         List<Articolo> listaArticoliInCassa = new ArrayList<>();
         listaArticoliInCassa.add(new Mela());
         listaArticoliInCassa.add(new Mela());
