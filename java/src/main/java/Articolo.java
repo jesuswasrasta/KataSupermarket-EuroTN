@@ -2,5 +2,12 @@ public interface Articolo {
 
     String nome();
 
-    int prezzo();
+    abstract int prezzo();
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Articolo that = (Articolo) o;
+        return nome().equals(that.nome());
+    }
 }

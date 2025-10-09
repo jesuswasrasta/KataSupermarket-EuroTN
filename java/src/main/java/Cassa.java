@@ -1,18 +1,18 @@
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 public class Cassa {
     private final ArrayList<Articolo> items = new ArrayList<>();
 
     private final List<Offerta> offerte = new ArrayList<>();
-
+    private final OffertaMultipla offertaMultipla = new OffertaMultipla(List.of(new ArticoloQuantita(Mela.class, 4L),new ArticoloQuantita(Pera.class, 2L),new ArticoloQuantita(Banana.class, 2L),new ArticoloQuantita(Ananas.class, 1L)),500L);
     {
         offerte.add(new Offerta(3L, 130L, Mela.class));
         offerte.add(new Offerta(2L, 45L, Pera.class));
         offerte.add(new Offerta(3L, 90L, Arancia.class));
-
-        //* When I check out EXACTLY 4 apples, 2 pears, 2 bananas and 1 pineapple, the system charges 500
-        //offerte.add(new OffertaMultipla([4L, Mela.class], [2L, Pera.class], [2L, Banana.class], [1L, Ananas.class], 500L);
     }
 
     public void scan(final Articolo item) {
@@ -20,12 +20,27 @@ public class Cassa {
     }
 
     public int checkOut() {
+        int totaleOfferte = 0;
+
         // se l'offerta multipla si applica, dobbiamo togliere a mano gli articoli da items
-        //offertaMultipla.applies();
-        //items.remove(...);
+        if (offertaMultipla.applies(items)){
+            totaleOfferte += (int) offertaMultipla.getPrezzoOfferta();
+            offertaMultipla.getArticoliInOfferta().forEach(aOfferta -> {
+                for (int i = 0; i < aOfferta.getQuantita(); i++) {
+                    try {
+                        items.remove(aOfferta.getArticolo().getDeclaredConstructor().newInstance());
+                        System.out.println("Rimosso articolo " + aOfferta.getArticolo().getSimpleName());
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            });
+        }
 
+        System.out.println("Totale offerte: " + totaleOfferte);
+        System.out.println("Totale items: " + items.size());
 
-        int totaleOfferte = offerte.stream()
+        totaleOfferte += offerte.stream()
                                    .map(offerta -> offerta.calcolaTotale(items)
                                                           .intValue())
                                    .reduce(0, Integer::sum);
