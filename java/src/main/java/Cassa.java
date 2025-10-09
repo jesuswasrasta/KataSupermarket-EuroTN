@@ -1,43 +1,37 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Cassa {
-    private final ArrayList<String> items = new ArrayList<>();
+    private final ArrayList<Articolo> items = new ArrayList<>();
 
-    public void scan(final String item) {
+    private final List<Offerta> offerte = new ArrayList<>();
+
+    {
+        offerte.add(new Offerta(3L, 130L, Mela.class));
+        offerte.add(new Offerta(2L, 45L, Pera.class));
+        offerte.add(new Offerta(3L, 90L, Arancia.class));
+    }
+
+    public void scan(final Articolo item) {
         items.add(item);
     }
 
     public int checkOut() {
-        long mele = items.stream()
-                         .filter(item -> item.equals("mela"))
-                         .count();
-        long pere = items.stream()
-                         .filter(item -> item.equals("pera"))
-                         .count();
-        long banane = items.stream()
-                           .filter(item -> item.equals("banana"))
-                           .count();
-        long pineapples = items.stream()
-                               .filter(item -> item.equals("pineapple"))
-                               .count();
 
-        long arance = items.stream()
-                           .filter(item -> item.equals("arancia"))
-                           .count();
+        int totaleOfferte = offerte.stream()
+                                   .map(offerta -> offerta.calcolaTotale(items)
+                                                          .intValue())
+                                   .reduce(0, Integer::sum);
 
-        Long totMele = Long.valueOf(mele / 3)
-                           .intValue() * 130 + mele % 3 * 50;
+        final List<Articolo> altro = new ArrayList<>();
+        items.forEach(art -> {
+            if ((art instanceof Banana) || (art instanceof Ananas)) {
+                altro.add(art);
+            }
+        });
 
-        Long totPere = Long.valueOf(pere / 2)
-                           .intValue() * 45L + pere % 2 * 30;
-
-        Long totBanane = banane * 60;
-
-        Long totPineapples = pineapples * 220;
-
-        Long totArance = Long.valueOf(arance / 3)
-                             .intValue() * 90L + arance % 3 * 45;
-
-        return totMele.intValue() + totBanane.intValue() + totPere.intValue() + totPineapples.intValue() + totArance.intValue();
+        return totaleOfferte + altro.stream()
+                                    .map(Articolo::prezzo)
+                                    .reduce(0, Integer::sum);
     }
 }

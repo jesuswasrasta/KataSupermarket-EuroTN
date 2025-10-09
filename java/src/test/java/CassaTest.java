@@ -7,7 +7,7 @@ public class CassaTest {
     @Test
     public void unaMelaCosta50() {
         //ARRANGE: predispongo quanto mi serve per il test
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
 
         //ACT: metto in esercizio il SUT (System Under Test)
         cassa.scan(new Mela());
@@ -19,7 +19,7 @@ public class CassaTest {
 
     @Test
     public void dueMeleCostano100() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
 
         cassa.scan(new Mela());
         cassa.scan(new Mela());
@@ -30,7 +30,7 @@ public class CassaTest {
 
     @Test
     public void duePereCostano45() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
 
         cassa.scan(new Pera());
         cassa.scan(new Pera());
@@ -42,7 +42,7 @@ public class CassaTest {
 
     @Test
     public void dueAnanasCostano440() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Ananas());
         cassa.scan(new Ananas());
         int result = cassa.checkOut();
@@ -52,7 +52,7 @@ public class CassaTest {
 
     @Test
     public void unaAranciaCosta45() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Arancia());
         int result = cassa.checkOut();
 
@@ -61,7 +61,7 @@ public class CassaTest {
 
     @Test
     public void treAranceCostano90() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Arancia());
         cassa.scan(new Arancia());
         cassa.scan(new Arancia());
@@ -72,7 +72,7 @@ public class CassaTest {
 
     @Test
     public void quattroAranceCostano135() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Arancia());
         cassa.scan(new Arancia());
         cassa.scan(new Arancia());
@@ -85,7 +85,7 @@ public class CassaTest {
 
     @Test
     public void seiAranceCostano180() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Arancia());
         cassa.scan(new Arancia());
         cassa.scan(new Arancia());
@@ -100,7 +100,7 @@ public class CassaTest {
 
     @Test
     public void misto() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Arancia());
         cassa.scan(new Arancia());
         cassa.scan(new Mela());
@@ -113,7 +113,7 @@ public class CassaTest {
 
     //@Test
     public void macedonia() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Mela());
         cassa.scan(new Mela());
         cassa.scan(new Mela());
@@ -131,7 +131,7 @@ public class CassaTest {
 
     @Test
     public void treMeleCostano130() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Mela());
         cassa.scan(new Mela());
         cassa.scan(new Mela());
@@ -142,7 +142,7 @@ public class CassaTest {
 
     @Test
     public void unaPeraCosta30() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Pera());
         int result = cassa.checkOut();
 
@@ -152,7 +152,7 @@ public class CassaTest {
 
     @Test
     public void unAnanasCosta220() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Ananas());
         int result = cassa.checkOut();
 
@@ -161,7 +161,7 @@ public class CassaTest {
 
     @Test
     public void unBananaCosta60() {
-        Cassa2 cassa = new Cassa2();
+        Cassa cassa = new Cassa();
         cassa.scan(new Banana());
         int result = cassa.checkOut();
 
