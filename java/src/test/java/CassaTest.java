@@ -111,7 +111,7 @@ public class CassaTest {
         assertEquals(185, result);
     }
 
-    //@Test
+    @Test
     public void macedonia() {
         Cassa cassa = new Cassa();
         cassa.scan(new Mela());
