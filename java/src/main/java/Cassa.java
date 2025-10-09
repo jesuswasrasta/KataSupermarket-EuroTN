@@ -1,7 +1,4 @@
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 public class Cassa {
@@ -9,6 +6,15 @@ public class Cassa {
 
     private final List<Offerta> offerte = new ArrayList<>();
     private final OffertaMultipla offertaMultipla = new OffertaMultipla(List.of(new ArticoloQuantita(Mela.class, 4L),new ArticoloQuantita(Pera.class, 2L),new ArticoloQuantita(Banana.class, 2L),new ArticoloQuantita(Ananas.class, 1L)),500L);
+    private CustomerDisplay customerDisplay = null;
+
+    public Cassa() {
+    }
+
+    public Cassa(CustomerDisplay customerDisplay) {
+        this.customerDisplay = customerDisplay;
+    }
+
     {
         offerte.add(new Offerta(3L, 130L, Mela.class));
         offerte.add(new Offerta(2L, 45L, Pera.class));
@@ -52,8 +58,14 @@ public class Cassa {
             }
         });
 
-        return totaleOfferte + altro.stream()
+        int totalone = totaleOfferte + altro.stream()
                                     .map(Articolo::prezzo)
                                     .reduce(0, Integer::sum);
+
+        if (customerDisplay != null){
+            customerDisplay.display(totalone);
+        }
+
+        return totalone;
     }
 }

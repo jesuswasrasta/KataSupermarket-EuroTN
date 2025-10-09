@@ -19,6 +19,23 @@ public class CassaTest {
     }
 
     @Test
+    @DisplayName("Il customer-display mostra 'Totale: 50' per 1 mela")
+    public void unaMelaCosta50SulDisplay() {
+        //SPY: un finto customer display che tiene conto di come è chiamato
+        CustomerDisplaySpy customerDisplaySpy = new CustomerDisplaySpy();
+
+        Cassa cassa = new Cassa(customerDisplaySpy);
+
+        //ACT: metto in esercizio il SUT (System Under Test)
+        cassa.scan(new Mela());
+        int result = cassa.checkOut();
+
+        //ASSERT: verifico la mia assunzione
+        assertEquals(50, customerDisplaySpy.getTotalone());
+    }
+
+
+    @Test
     public void dueMeleCostano100() {
         Cassa cassa = new Cassa();
 
@@ -271,6 +288,19 @@ public class CassaTest {
         int result = cassa.checkOut();
 
         assertEquals(60, result);
+    }
+
+    private static class CustomerDisplaySpy implements CustomerDisplay {
+        public int getTotalone() {
+            return totalone;
+        }
+
+        private int totalone = 0;
+
+        @Override
+        public void display(int totalone) {
+            this.totalone =+ totalone;
+        }
     }
 }
 
