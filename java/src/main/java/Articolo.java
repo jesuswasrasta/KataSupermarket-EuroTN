@@ -1,6 +1,8 @@
-public interface Articolo {
+import java.util.Objects;
 
-    String nome();
+public abstract class Articolo {
+
+    abstract String nome();
 
     abstract int prezzo();
 

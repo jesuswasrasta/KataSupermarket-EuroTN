@@ -1,4 +1,4 @@
-public class Banana implements Articolo {
+public class Banana extends Articolo {
     @Override
     public String nome() {
         return "Banana";
