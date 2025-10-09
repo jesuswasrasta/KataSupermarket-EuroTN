@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -112,6 +113,7 @@ public class CassaTest {
     }
 
     @Test
+    @DisplayName("Fruit Salad: offerta multipla; si applica solo se presenti 4 mele, 2 pere, 2 banane, 1 ananas")
     public void macedonia() {
         Cassa cassa = new Cassa();
         cassa.scan(new Mela());
@@ -127,6 +129,36 @@ public class CassaTest {
 
         assertEquals(500, result);
     }
+
+    @Test
+    @DisplayName("Fruit Salad: offerta multipla; vale anche per multipli di prodotto (ad es. 8 mele, 4 pere, 4 banane, 2 ananas")
+    public void macedonieMultiple() {
+        Cassa cassa = new Cassa();
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Pera());
+        cassa.scan(new Pera());
+        cassa.scan(new Banana());
+        cassa.scan(new Banana());
+        cassa.scan(new Ananas());
+
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Pera());
+        cassa.scan(new Pera());
+        cassa.scan(new Banana());
+        cassa.scan(new Banana());
+        cassa.scan(new Ananas());
+
+        int result = cassa.checkOut();
+
+        assertEquals(1000, result);
+    }
+
 
 
     @Test

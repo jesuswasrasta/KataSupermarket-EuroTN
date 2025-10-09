@@ -23,7 +23,7 @@ public class Cassa {
         int totaleOfferte = 0;
 
         // se l'offerta multipla si applica, dobbiamo togliere a mano gli articoli da items
-        if (offertaMultipla.applies(items)){
+        while (offertaMultipla.applies(items)){
             totaleOfferte += (int) offertaMultipla.getPrezzoOfferta();
             offertaMultipla.getArticoliInOfferta().forEach(aOfferta -> {
                 for (int i = 0; i < aOfferta.getQuantita(); i++) {
