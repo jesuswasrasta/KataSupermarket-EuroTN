@@ -160,6 +160,79 @@ public class CassaTest {
     }
 
 
+    @Test
+    @DisplayName("Fruit Salad: offerta multipla; i prodotti rimanenti li paghi col loro prezzo singolo")
+    public void macedonieMultiplePiuAltriArticoli() {
+        Cassa cassa = new Cassa();
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Pera());
+        cassa.scan(new Pera());
+        cassa.scan(new Banana());
+        cassa.scan(new Banana());
+        cassa.scan(new Ananas());
+
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Pera());
+        cassa.scan(new Pera());
+        cassa.scan(new Banana());
+        cassa.scan(new Banana());
+        cassa.scan(new Ananas());
+
+        cassa.scan(new Mela()); //50
+        cassa.scan(new Pera()); //30
+        cassa.scan(new Banana()); //60
+        cassa.scan(new Ananas()); //220
+
+        int result = cassa.checkOut();
+
+        assertEquals(1360, result);
+    }
+
+
+    @Test
+    @DisplayName("Fruit Salad: offerta multipla; per i prodotti rimanenti si applicano le altre offerte o loro prezzo singolo")
+    public void macedonieMultiplePiuOffertaMelePiuAltriArticoli() {
+        Cassa cassa = new Cassa();
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Pera());
+        cassa.scan(new Pera());
+        cassa.scan(new Banana());
+        cassa.scan(new Banana());
+        cassa.scan(new Ananas());
+
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Mela());
+        cassa.scan(new Pera());
+        cassa.scan(new Pera());
+        cassa.scan(new Banana());
+        cassa.scan(new Banana());
+        cassa.scan(new Ananas());
+
+        cassa.scan(new Mela()); //50
+        cassa.scan(new Mela()); //50
+        cassa.scan(new Mela()); //50
+
+        cassa.scan(new Mela()); //50
+        cassa.scan(new Pera()); //30
+        cassa.scan(new Banana()); //60
+        cassa.scan(new Ananas()); //220
+
+        int result = cassa.checkOut();
+
+        assertEquals(1000 + 130 + 360, result);
+    }
+
 
     @Test
     public void treMeleCostano130() {
